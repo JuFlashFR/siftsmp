@@ -389,6 +389,85 @@ h2,.h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);
   .tabs a{padding:0 var(--space-2)}
   .facts{grid-template-columns:1fr}
 }
+/* ---------- EASTER EGGS ---------- */
+.egg-toast{position:fixed;left:12px;right:12px;margin-inline:auto;width:max-content;top:calc(var(--nav-h) + 14px);z-index:1100;display:flex;align-items:center;gap:var(--space-3);transform:translateY(-24px);text-align:left;opacity:0;pointer-events:none;padding:var(--space-2) var(--space-5) var(--space-2) var(--space-2);background:#212121;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px #555;transition:opacity .25s,transform .3s cubic-bezier(.34,1.5,.6,1);max-width:calc(100vw - 24px)}
+.egg-toast.on{opacity:1;transform:none}
+.egg-toast img{width:40px;height:40px;flex:none;box-shadow:0 0 0 2px var(--ink)}
+.egg-toast b{display:block;font-family:var(--font-display);font-weight:600;font-size:.95rem;color:var(--splash);line-height:1.2}
+.egg-toast span{display:block;font-family:var(--font-display);font-size:1.05rem;color:#fff;line-height:1.25;overflow-wrap:break-word}
+.egg-toast div{min-width:0}
+.egg-bit{position:fixed;pointer-events:none;z-index:1060;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.logo .lt{cursor:pointer}
+.egg-chat{position:fixed;left:12px;bottom:12px;z-index:1100;width:min(560px,calc(100vw - 24px));font-family:var(--font-display);font-size:1.05rem;line-height:1.35;color:#fff;text-shadow:2px 2px 0 #3f3f3f;pointer-events:none}
+.egg-chat .log{display:flex;flex-direction:column}
+.egg-chat .log p{background:rgba(0,0,0,.6);padding:2px 8px;overflow-wrap:anywhere;transition:opacity .6s}
+.egg-chat .log p.old{opacity:0}
+.egg-chat .line{display:none;width:100%;margin-top:4px;background:rgba(0,0,0,.72);border:0;border-radius:0;outline:0;padding:6px 8px;font:inherit;font-size:max(16px,1.05rem);color:#fff;text-shadow:inherit;caret-color:#fff;pointer-events:auto;-webkit-appearance:none;appearance:none}
+.egg-chat.open .line{display:block}
+.c-y{color:#ffff55}.c-r{color:#ff5555}.c-g{color:#55ff55}.c-o{color:#ffaa00}.c-a{color:#55ffff}.c-gr{color:#aaaaaa}
+.chat-row.egg-cmd{cursor:pointer}
+.chat-row.egg-cmd:hover{background:rgba(255,255,255,.04)}
+/* page 404 : monde perdu */
+html:not(.js) #perdu{display:none}
+.lost{position:relative;isolation:isolate;min-height:100svh;padding:calc(var(--nav-h) + var(--space-10)) 0 var(--space-12);overflow:hidden;text-align:center}
+.lost::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/images/hero.webp") center/cover;filter:blur(4px) brightness(.4) saturate(.8)}
+.lost h1{font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl);line-height:1.05}
+.lost .lost-big{font-family:var(--font-display);font-size:clamp(4rem,3rem + 6vw,8rem);line-height:1;color:var(--coral);text-shadow:6px 6px 0 var(--ink)}
+.lost p{color:#dfeeea;max-width:46ch;margin:var(--space-3) auto 0}
+.lost-hud{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-3);margin:var(--space-6) 0 var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm)}
+.lost-hud span{padding:var(--space-1) var(--space-3);background:rgba(8,14,16,.8);box-shadow:0 0 0 2px var(--ink)}
+.lost-hud b{color:var(--mint)}
+.lost-game{position:relative;height:clamp(300px,52svh,460px);max-width:820px;margin:0 auto;background:rgba(8,14,16,.45);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lost-game .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.lost-game .btn:hover{transform:translate(-50%,calc(-50% - 2px))}
+.lost-game .btn[hidden]{display:none}
+.spore{position:absolute;bottom:-70px;width:68px;height:68px;margin-left:-34px;display:grid;place-items:center;cursor:pointer;padding:0}
+.spore::before{content:"";width:var(--s);height:var(--s);background:var(--c);box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.25),0 0 18px var(--c),0 0 0 3px var(--ink);animation:wob 1.6s ease-in-out infinite alternate}
+.spore.gold::before{box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(0,0,0,.25),0 0 26px #ffd84a,0 0 0 3px #4a3500}
+@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.lost-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-6)}
+
+/* bouton clavier (téléphone seulement) */
+.kbd-btn{display:none;margin-left:auto;width:44px;height:44px;place-items:center;color:var(--muted)}
+.kbd-btn svg{width:26px;height:26px;fill:currentColor}
+.kbd-btn:active{color:var(--text)}
+@media (hover:none) and (pointer:coarse){.kbd-btn{display:grid}}
+
+/* thème GLITCH (Konami) : images violettes pixelisées faites à l'avance (images/glitch/), rien de lourd à calculer */
+html.glitch{--bg:#0d0518;--surface:#170a28;--surface-2:#1f0e36;--surface-3:#2a1347;--border:rgba(200,140,255,.16);--border-strong:rgba(200,140,255,.3);--text:#f1e6ff;--muted:#bba6d8;--coral:#c56bff;--coral-hi:#e0a8ff;--coral-lo:#7d2fd1;--on-coral:#1a0530;--mint:#ff5ad9;--mint-lo:#a1208a;--on-mint:#2a0624;--splash:#ff5ad9;--font-body:'Pixelify Sans','Courier New',monospace}
+html.glitch .hero-bg{background-image:url("/images/glitch/hero.webp");filter:brightness(.8)}
+html.glitch #regles .phead{--img:url('/images/glitch/regles.webp')!important}
+html.glitch #guide .phead{--img:url('/images/glitch/guide.webp')!important}
+html.glitch .join::before{background-image:url("/images/glitch/discord-fond.webp")}
+html.glitch .lost::before{background-image:url("/images/glitch/hero.webp");filter:brightness(.5)}
+html.glitch .nav::before{background:rgba(13,5,24,.94)}
+html.glitch .hero::after{background:linear-gradient(180deg,rgba(13,5,24,.55),rgba(13,5,24,.15) 40%,rgba(13,5,24,.95) 90%,var(--bg))}
+html.glitch h1,html.glitch h2{text-shadow:2px 0 rgba(255,47,208,.75),-2px 0 rgba(47,230,255,.6)}
+html.glitch .logo svg{filter:drop-shadow(4px 0 0 rgba(255,47,208,.75)) drop-shadow(-4px 0 0 rgba(47,230,255,.6))}
+html.glitch .brand img,html.glitch .join-icon,html.glitch .egg-toast img{filter:hue-rotate(230deg) saturate(1.4)}
+html.glitch body::after{content:"";position:fixed;inset:0;z-index:1040;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 4px)}
+html.glitch-hit main,html.glitch-hit .nav,html.glitch-hit .foot{animation:ghit .45s steps(2) 1}
+@keyframes ghit{0%{transform:translate(0,0)}25%{transform:translate(-10px,2px)}50%{transform:translate(9px,-3px)}75%{transform:translate(-4px,1px)}100%{transform:none}}
+.egg-gbands{position:fixed;inset:0;z-index:1041;pointer-events:none}
+.egg-gbands i{position:absolute;left:0;right:0;top:var(--y);height:var(--h);background:linear-gradient(90deg,transparent,rgba(197,107,255,.55) 15%,rgba(255,90,217,.4) 60%,transparent);transform:translateX(var(--x))}
+.egg-groll{position:fixed;left:0;right:0;top:0;height:22vh;z-index:1041;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(197,107,255,.3) 42%,rgba(255,255,255,.35) 50%,rgba(255,90,217,.25) 56%,transparent)}
+html.glitch-jump main,html.glitch-jump .nav,html.glitch-jump .foot{transform:translateX(var(--jx,10px))!important;transition:none!important}
+html.glitch-jump h1,html.glitch-jump h2{text-shadow:6px 0 rgba(255,47,208,.9),-6px 0 rgba(47,230,255,.8)}
+.egg-gflash{position:fixed;inset:0;z-index:1070;pointer-events:none;background:linear-gradient(180deg,transparent 0 var(--fy,30%),rgba(197,107,255,.75) var(--fy,30%) calc(var(--fy,30%) + 5%),transparent calc(var(--fy,30%) + 5%) calc(var(--fy,30%) + 22%),rgba(255,90,217,.7) calc(var(--fy,30%) + 22%) calc(var(--fy,30%) + 25%),transparent calc(var(--fy,30%) + 25%) calc(var(--fy,30%) + 31%),rgba(47,230,255,.45) calc(var(--fy,30%) + 31%) calc(var(--fy,30%) + 32%),transparent calc(var(--fy,30%) + 32%))}
+
+/* /sift : le site se casse */
+html.quake main,html.quake .foot{animation:quake .09s linear infinite}
+html.quake .nav{animation:quake .11s linear infinite}
+html.quake.q2 main,html.quake.q2 .foot{animation-duration:.06s;--q:9px}
+@keyframes quake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--q,4px),calc(var(--q,4px) * -.6)) rotate(.4deg)}50%{transform:translate(calc(var(--q,4px) * -.8),calc(var(--q,4px) * .5)) rotate(-.4deg)}75%{transform:translate(calc(var(--q,4px) * .5),var(--q,4px)) rotate(.2deg)}100%{transform:translate(0,0) rotate(0)}}
+html.quake.q3 main section,html.quake.q3 .foot .wrap{transition:transform .5s cubic-bezier(.5,0,.75,0),filter .3s;transform:translateY(var(--fall,20px)) rotate(var(--tilt,1deg));filter:brightness(.7) saturate(.6)}
+main section,.foot .wrap{transition:transform .9s cubic-bezier(.34,1.4,.6,1),filter .6s}
+.egg-cracks{position:fixed;inset:0;z-index:1045;width:100%;height:100%;pointer-events:none;transition:opacity .8s}
+.egg-cracks path{fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.egg-cracks .k1{stroke:#0a0507;stroke-width:var(--w,5px);transition:stroke-dashoffset var(--t,.4s) ease-out}
+.egg-cracks .k2{stroke:rgba(255,255,255,.4);stroke-width:1.2px;transform:translate(1.5px,1.5px);transition:stroke-dashoffset var(--t,.4s) ease-out}
+.egg-flash{position:fixed;inset:0;z-index:1070;pointer-events:none;background:#fff;opacity:0}
+.egg-dust{position:fixed;inset:0;z-index:1039;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(219,207,143,.35),transparent 70%);opacity:0;transition:opacity .6s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -404,6 +483,7 @@ h2,.h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);
       <img src="/images/icone.png" alt="" width="36" height="36">
       <span><b>SIFT</b> <i>SMP</i></span>
     </a>
+    <button class="kbd-btn" id="kbd-btn" type="button" aria-label="Ouvrir le chat (clavier)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2zm2 2v8h16V8zm1 1h2v2H5zm3 0h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2zM5 12h2v2H5zm3 0h8v2H8zm9 0h2v2h-2z"/></svg></button>
     <nav aria-label="Navigation principale">
       <ul class="tabs">
         <li><a href="/" data-route="accueil">Accueil</a></li>
@@ -759,6 +839,19 @@ h2,.h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);
   </section>
 </div>
 
+<div class="page" id="perdu" data-title="Perdu dans le Sift – Sift SMP">
+  <section class="lost" aria-labelledby="titre-perdu">
+    <div class="wrap">
+      <div class="lost-big" aria-hidden="true">404</div>
+      <h1 id="titre-perdu">Tu t'es perdu dans le Sift</h1>
+      <p>Cette page n'existe pas… mais des spores traînent par ici. Attrapes-en un max en 20 secondes. Les dorées valent 5 points.</p>
+      <div class="lost-hud" aria-live="polite"><span>Score <b id="lost-score">0</b></span><span>Temps <b id="lost-time">20</b> s</span><span>Record <b id="lost-best">0</b></span></div>
+      <div class="lost-game" id="lost-game"><button class="btn btn-coral" type="button" id="lost-play">Jouer</button></div>
+      <div class="lost-actions"><a class="btn btn-stone" href="/">Retour à l'accueil</a></div>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer class="foot">
@@ -809,7 +902,7 @@ h2,.h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);
   var ROUTES=['accueil','regles','guide'];
   function routeId(){
     var seg=decodeURIComponent(location.pathname.replace(/\/+$/,'').split('/').pop()||'').toLowerCase().replace('è','e');
-    if(ROUTES.indexOf(seg)<0){ var h=(location.hash||'').slice(1); if(ROUTES.indexOf(h)>=0) seg=h; else seg='accueil'; }
+    if(ROUTES.indexOf(seg)<0){ var h=(location.hash||'').slice(1); if(ROUTES.indexOf(h)>=0) seg=h; else seg=(seg===''||seg==='index.html')?'accueil':'perdu'; }
     return seg;
   }
   function url(id){ return id==='accueil' ? '/' : '/'+id+'/'; }
@@ -1020,7 +1113,317 @@ h2,.h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);
     document.querySelector('.hero').appendChild(sp);
   }
 
-  var first=routeId(); go(url(first)); show(first);
+  var first=routeId(); if(first!=='perdu') go(url(first)); show(first);
+})();
+</script>
+<script>
+/* ================= EASTER EGGS ================= */
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function pick(a){ return a[(Math.random()*a.length)|0]; }
+  function el(tag,cls,parent){ var e=document.createElement(tag); if(cls) e.className=cls; (parent||document.body).appendChild(e); return e; }
+
+  /* ---------- sons (générés, aucun fichier) ---------- */
+  var ac=null;
+  function audio(){
+    try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){ ac=null; }
+    return ac;
+  }
+  function noise(dur,freq,vol,type){
+    var a=audio(); if(!a) return;
+    var n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
+    for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+    var s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain();
+    s.buffer=b; f.type=type||'lowpass'; f.frequency.value=freq; g.gain.value=vol;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+  }
+  function tone(freq,start,dur,type,vol,to){
+    var a=audio(); if(!a) return;
+    var o=a.createOscillator(), g=a.createGain(), t=a.currentTime+start;
+    o.type=type||'square'; o.frequency.setValueAtTime(freq,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    g.gain.setValueAtTime(vol||.06,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  function levelUp(){ [523,659,784,1047].forEach(function(f,i){ tone(f,i*.09,.22,'triangle',.08); }); }
+  function pop(gold){ tone(gold?900:600,0,.12,'sine',.12,gold?2200:1300); }
+
+  /* ---------- bulle « Progrès réalisé ! » façon Minecraft ---------- */
+  var toastEl=null, toastT=0;
+  function toast(title,sub){
+    if(!toastEl){
+      toastEl=el('div','egg-toast'); toastEl.setAttribute('role','status');
+      toastEl.innerHTML='<img src="/images/icone.png" alt=""><div><b></b><span></span></div>';
+    }
+    toastEl.querySelector('b').textContent=title; toastEl.querySelector('span').textContent=sub;
+    toastEl.classList.add('on'); clearTimeout(toastT);
+    toastT=setTimeout(function(){ toastEl.classList.remove('on'); },3800);
+  }
+
+  /* ---------- particules (éclats de bloc) ---------- */
+  function burst(x,y,colors,count,power,size){
+    if(reduce) return;
+    for(var k=0;k<count;k++){
+      var b=el('i','egg-bit'), s=(rnd(4,9)*(size||1)|0);
+      b.style.cssText='left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px;--c:'+pick(colors);
+      var dx=rnd(-1,1)*power, up=rnd(.4,1.1)*power, fall=rnd(.8,1.6)*power;
+      var an=b.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+(dx*.6)+'px,'+(-up)+'px) rotate('+rnd(-90,90)+'deg)',opacity:1,offset:.35},{transform:'translate('+dx+'px,'+fall+'px) rotate('+rnd(-200,200)+'deg)',opacity:0}],
+        {duration:rnd(550,1000),easing:'cubic-bezier(.2,.6,.4,1)'});
+      an.onfinish=(function(e){ return function(){ e.remove(); }; })(b);
+    }
+  }
+
+  /* ======== 2. KONAMI : thème GLITCH ======== */
+  function swapImgs(on){
+    document.querySelectorAll('.mosaic img').forEach(function(im){
+      if(!im.dataset.src) im.dataset.src=im.getAttribute('src');
+      im.src= on ? im.dataset.src.replace('/images/','/images/glitch/') : im.dataset.src;
+    });
+  }
+  var gT=0;
+  function gfx(){
+    clearTimeout(gT);
+    if(!root.classList.contains('glitch') || reduce) return;
+    function bands(n,parent){ var b=parent||el('div','egg-gbands'); b.innerHTML=''; for(var k=0;k<n;k++){ var i=el('i','',b); i.style.cssText='--y:'+rnd(0,100)+'vh;--h:'+rnd(3,26)+'px;--x:'+rnd(-40,40)+'px'; } return b; }
+    var r=Math.random();
+    if(r<.25){
+      // la page saute d'un coup avec des barres violettes, puis revient
+      var bb=bands(3+(Math.random()*4|0));
+      root.style.setProperty('--jx',(Math.random()<.5?-1:1)*rnd(8,16)+'px'); root.classList.add('glitch-jump');
+      setTimeout(function(){ root.style.setProperty('--jx',(Math.random()<.5?-1:1)*rnd(4,9)+'px'); bands(2+(Math.random()*3|0),bb); },90);
+      setTimeout(function(){ root.classList.remove('glitch-jump'); bb.remove(); },170+(Math.random()*90|0));
+    } else if(r<.5){
+      var b=bands(4+(Math.random()*5|0));
+      b.animate([{opacity:1},{opacity:0},{opacity:1},{opacity:0},{opacity:1},{opacity:0}],{duration:560,easing:'steps(1)'}).onfinish=function(){ b.remove(); };
+    } else if(r<.75){
+      var g=el('div','egg-groll'); g.animate([{transform:'translateY(-25vh)'},{transform:'translateY(115vh)'}],{duration:1300,easing:'linear'}).onfinish=function(){ g.remove(); };
+    } else {
+      var f=el('div','egg-gflash'); f.style.setProperty('--fy',rnd(10,60)+'%'); f.animate([{opacity:0},{opacity:1},{opacity:.3},{opacity:1},{opacity:0}],{duration:420,easing:'steps(1)'}).onfinish=function(){ f.remove(); };
+    }
+    if(Math.random()<.3) tone(rnd(80,200),0,.06,'sawtooth',.025);
+    gT=setTimeout(gfx,rnd(900,3000));
+  }
+  function glitch(){
+    var on=!root.classList.contains('glitch');
+    root.classList.add('glitch-hit'); setTimeout(function(){ root.classList.remove('glitch-hit'); },480);
+    var f=el('div','egg-gflash'); f.animate([{opacity:0,transform:'translateY(-20px)'},{opacity:1},{opacity:0,transform:'translateY(30px)'}],{duration:450}).onfinish=function(){ f.remove(); };
+    noise(.4,3000,.3,'bandpass'); tone(220,0,.4,'sawtooth',.06,55);
+    setTimeout(function(){
+      root.classList.toggle('glitch',on); swapImgs(on); if(on) gT=setTimeout(gfx,1500); else clearTimeout(gT);
+      toast(on?'Progrès réalisé !':'Retour à la normale', on?'Cheat code : thème GLITCH. Refais-le pour revenir.':'Le Sift est réparé');
+      try{ sessionStorage.setItem('sift-glitch',on?'1':''); }catch(e){}
+    },220);
+  }
+  try{ if(sessionStorage.getItem('sift-glitch')==='1'){ root.classList.add('glitch'); swapImgs(true); gT=setTimeout(gfx,2000); } }catch(e){}
+
+  // flèches ↑↑↓↓←→←→ B A, ou le mot « konami »
+  var KEYS=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'], kPos=0, word='';
+  function secretKey(k){
+    k=k.toLowerCase();
+    kPos = k===KEYS[kPos] ? kPos+1 : (k===KEYS[0] ? 1 : 0);
+    if(kPos===KEYS.length){ kPos=0; glitch(); return; }
+    if(k.length===1){ word=(word+k).slice(-6); if(word==='konami'){ word=''; glitch(); } }
+  }
+
+  /* ======== 3. LOGO : 10 clics pour miner une lettre ======== */
+  var NAMES='SIFTSMP', hits=0;
+  document.querySelectorAll('.logo .lt').forEach(function(g){
+    g.addEventListener('click',function(e){
+      if(g.dataset.broken) return;
+      hits++;
+      var r=g.getBoundingClientRect(), x=e.clientX||r.left+r.width/2, y=e.clientY||r.top+r.height/2;
+      var cols=[].map.call(g.querySelectorAll('path'),function(p){ return p.getAttribute('fill'); }).filter(function(c){ return c && c!=='#0a0507'; });
+      if(!cols.length) cols=['#ff7d8c'];
+      if(hits<10){
+        noise(.07,900,.25);
+        g.animate([{transform:'translate(0,0)'},{transform:'translate(2px,-1px)'},{transform:'translate(-2px,1px)'},{transform:'translate(0,0)'}],{duration:140});
+        burst(x,y,cols,4,40);
+        return;
+      }
+      hits=0; g.dataset.broken='1';
+      noise(.3,1400,.5);
+      burst(r.left+r.width/2,r.top+r.height/2,cols,28,110);
+      g.style.opacity='0';
+      var i=parseInt(getComputedStyle(g).getPropertyValue('--i'),10)||0;
+      toast('Progrès réalisé !','Bloc miné : la lettre '+NAMES.charAt(i));
+      setTimeout(function(){
+        g.style.opacity=''; delete g.dataset.broken;
+        g.animate([{transform:'translateY(-140px)',opacity:0},{opacity:1,offset:.35},{transform:'none'}],{duration:750,easing:'cubic-bezier(.3,1.5,.55,1)'});
+      },4000);
+    });
+  });
+
+  /* ======== /sift : le site se casse ======== */
+  var quaking=false;
+  function crackPath(x,y,len,ang){
+    var pts=[[x,y]], steps=7+(Math.random()*5|0);
+    for(var k=0;k<steps;k++){ ang+=rnd(-.5,.5); x+=Math.cos(ang)*len/steps*rnd(.6,1.4); y+=Math.sin(ang)*len/steps*rnd(.6,1.4); pts.push([x,y,ang]); }
+    return pts;
+  }
+  function toD(pts){ return pts.map(function(q,i){ return (i?'L':'M')+q[0].toFixed(0)+' '+q[1].toFixed(0); }).join(' '); }
+  function quake(){
+    if(quaking) return; quaking=true;
+    var W=window.innerWidth, H=window.innerHeight, BITS=['#dbcf8f','#c7a95b','#ff7d8c','#76e5d0','#8b8b8b','#5d3b2a'];
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','egg-cracks'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','none'); document.body.appendChild(svg);
+    var dust=el('div','egg-dust'), flash=el('div','egg-flash');
+    function line(pts,w,t){
+      ['k1','k2'].forEach(function(c){
+        var p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',toD(pts)); p.setAttribute('class',c);
+        p.style.setProperty('--w',w+'px'); p.style.setProperty('--t',t+'s'); svg.appendChild(p);
+        var L=Math.ceil(p.getTotalLength())+2; p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L;
+        p.getBoundingClientRect(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.style.strokeDashoffset='0'; }); });
+      });
+    }
+    function crack(n){
+      var M=Math.min(W,H);
+      for(var k=0;k<n;k++){
+        var cx=rnd(.15,.85)*W, cy=rnd(.2,.8)*H, arms=3+(Math.random()*2|0);
+        for(var a=0;a<arms;a++){
+          var main=crackPath(cx,cy,rnd(.3,.55)*M,a/arms*Math.PI*2+rnd(-.5,.5));
+          line(main,M<600?3.5:5,.35);
+          // petites branches
+          for(var j=2;j<main.length-1;j+=2){ if(Math.random()<.6){ var q=main[j]; line(crackPath(q[0],q[1],rnd(.06,.14)*M,q[2]+(Math.random()<.5?-1:1)*rnd(.5,1.1)),M<600?2:3,.25); } }
+        }
+        burst(cx,cy,BITS,M<600?10:16,M<600?70:90,1.5); noise(.25,1600,.45);
+      }
+    }
+    var rumble=setInterval(function(){ noise(.35,140,.5); burst(rnd(0,W),rnd(0,H*.3),BITS,5,60,1.2); },220);
+    // phase 1 : ça tremble
+    root.classList.add('quake'); noise(1,120,.6);
+    if(navigator.vibrate) navigator.vibrate([80,40,80,40,200]);
+    setTimeout(function(){ root.classList.add('q2'); crack(2); },900);
+    setTimeout(function(){ crack(3); dust.style.opacity='1'; },1500);
+    // phase 3 : tout s'écroule
+    setTimeout(function(){
+      document.querySelectorAll('main section, .foot .wrap').forEach(function(s){ s.style.setProperty('--fall',rnd(10,60).toFixed(0)+'px'); s.style.setProperty('--tilt',rnd(-3,3).toFixed(1)+'deg'); });
+      root.classList.add('q3'); noise(.8,600,.7); tone(90,0,.8,'sawtooth',.08,30);
+      toast('Le Sift s\'effondre…','Accroche-toi !');
+    },2100);
+    // flash + réparation
+    setTimeout(function(){
+      clearInterval(rumble);
+      flash.animate([{opacity:0},{opacity:.85},{opacity:0}],{duration:600});
+      root.classList.remove('quake','q2','q3'); levelUp();
+      svg.style.opacity='0'; dust.style.opacity='0';
+      setTimeout(function(){ svg.remove(); dust.remove(); flash.remove(); quaking=false; toast('Progrès réalisé !','Tu as réveillé le Sift'); },900);
+    },3900);
+  }
+
+  /* ======== 4. FAUX CHAT MINECRAFT ======== */
+  var chat=el('div','egg-chat');
+  chat.innerHTML='<div class="log" aria-live="polite"></div><input class="line" type="text" aria-label="Chat du serveur" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="100">';
+  var log=chat.querySelector('.log'), input=chat.querySelector('.line');
+  function say(html,delay){
+    setTimeout(function(){
+      var p=el('p','',log); p.innerHTML=html;
+      while(log.children.length>8) log.removeChild(log.firstChild);
+      setTimeout(function(){ p.classList.add('old'); setTimeout(function(){ p.remove(); },700); },9000);
+    },delay||0);
+  }
+  function esc(s){ return s.replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var OPEN='le serveur ouvre le <span class="c-o">lundi 21 décembre</span>';
+  function run(cmd){
+    var parts=cmd.trim().split(/\s+/), c=(parts[0]||'').toLowerCase(), arg=parts[1]?esc(parts[1].slice(0,16)):'';
+    if(c==='konami'){ glitch(); return; }
+    if(c.charAt(0)!=='/'){ if(cmd.trim()) say('&lt;Visiteur&gt; '+esc(cmd.slice(0,120))); return; }
+    switch(c){
+      case '/spawn': say('<span class="c-y">Téléportation au spawn…</span>'); say('<span class="c-r">Impossible :</span> '+OPEN+'.',900); break;
+      case '/tpa':
+        if(!arg){ say('<span class="c-r">Utilisation : /tpa &lt;joueur&gt;</span>'); break; }
+        say('<span class="c-y">Demande de téléportation envoyée à '+arg+'.</span>'); say('<span class="c-gr">'+arg+' n\'est pas encore connecté… '+OPEN+'.</span>',1100); break;
+      case '/home': say('<span class="c-y">Tu n\'as pas encore de base.</span> Elle t\'attend : '+OPEN+'.'); break;
+      case '/ah': say('<span class="c-o">Hôtel des ventes</span> : aucun objet en vente pour l\'instant. Reviens le 21 décembre !'); break;
+      case '/help': say('<span class="c-o">--- Aide du Sift SMP ---</span>'); ['/spawn','/tpa &lt;joueur&gt;','/home','/ah','/ip','/discord'].forEach(function(x,i){ say('<span class="c-a">'+x+'</span>',60*(i+1)); }); say('<span class="c-gr">(il en existe d\'autres, cachées…)</span>',450); break;
+      case '/ip': say('IP du serveur : <span class="c-a">fr.siftsmp.xyz</span>'); break;
+      case '/discord': say('Le Discord : bouton <span class="c-a">« Rejoins le Discord »</span> en bas de l\'accueil.'); break;
+      case '/seed': say('<span class="c-gr">Bien essayé. La seed reste secrète.</span>'); break;
+      case '/gamemode': case '/gm': case '/op': case '/give': case '/fly':
+        say('<span class="c-r">Tu n\'as pas la permission d\'utiliser cette commande.</span>'); say('<span class="c-gr">(Et on triche pas sur le Sift.)</span>',700); break;
+      case '/kill': say('Visiteur est mort de curiosité.'); break;
+      case '/sift': say('<span class="c-g">Le Sift t\'a entendu…</span>'); setTimeout(quake,400); break;
+      default: say('<span class="c-r">Commande inconnue. Tape /help pour l\'aide.</span>');
+    }
+  }
+  var open=false;
+  function openChat(start){ open=true; chat.classList.add('open'); input.value=start||''; input.focus(); placeChat(); }
+  function closeChat(){ open=false; chat.classList.remove('open'); input.value=''; input.blur(); }
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); var c=input.value; closeChat(); run(c); }
+    else if(e.key==='Escape'){ e.preventDefault(); closeChat(); }
+  });
+  input.addEventListener('blur',function(){ if(open) setTimeout(function(){ if(document.activeElement!==input) closeChat(); },150); });
+  // iPhone : garder le chat au-dessus du clavier du téléphone
+  function placeChat(){
+    var vv=window.visualViewport, off=0;
+    if(vv) off=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+    chat.style.bottom=(12+off)+'px';
+  }
+  if(window.visualViewport){ visualViewport.addEventListener('resize',placeChat); visualViewport.addEventListener('scroll',placeChat); }
+
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||open) return;
+    var tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||e.target.isContentEditable) return;
+    if(e.key==='/'){ e.preventDefault(); openChat('/'); return; }
+    if(e.key==='t'||e.key==='T'){ e.preventDefault(); openChat(''); return; }
+    secretKey(e.key);
+  });
+  // bouton clavier dans la barre du haut (téléphone)
+  var kb=document.getElementById('kbd-btn');
+  if(kb) kb.addEventListener('click',function(){ if(open) closeChat(); else openChat(''); });
+  // toucher une commande de la liste la lance
+  document.querySelectorAll('.cmds .chat-row code').forEach(function(code){
+    var t=code.textContent.trim(); if(t.charAt(0)!=='/') return;
+    var row=code.parentNode; row.classList.add('egg-cmd');
+    row.addEventListener('click',function(){ run(t.replace('<joueur>','TGK')); });
+  });
+
+  /* ======== 5. PAGE 404 : attrape les spores ======== */
+  var game=document.getElementById('lost-game');
+  if(game){
+    var play=document.getElementById('lost-play'), sc=document.getElementById('lost-score'), tm=document.getElementById('lost-time'), bestEl=document.getElementById('lost-best');
+    var best=0; try{ best=parseInt(localStorage.getItem('sift-spores')||'0',10)||0; }catch(e){}
+    bestEl.textContent=best;
+    var score=0, left=0, timer=0, spawner=0, running=false, endAt=0;
+    var SC=['#76e5d0','#ff7d8c','#b8fff1','#ffb3bd'];
+    function spawn(){
+      if(!running) return;
+      var gold=Math.random()<.1, s=el('button','spore'+(gold?' gold':''),game);
+      s.type='button'; s.setAttribute('aria-label',gold?'Spore dorée':'Spore');
+      s.style.left=rnd(10,90)+'%'; s.style.setProperty('--s',(gold?30:(rnd(24,32)|0))+'px'); s.style.setProperty('--c',gold?'#ffd84a':pick(SC));
+      var prog=1-left/20, h=game.clientHeight+140;
+      var dur=gold?rnd(1600,2200):rnd(2500,4000)-prog*900;
+      var an=s.animate([{transform:'translate(0,0)'},{transform:'translate('+rnd(-60,60)+'px,'+(-h)+'px)'}],{duration:dur,easing:'linear'});
+      an.onfinish=function(){ s.remove(); };
+      s.addEventListener('pointerdown',function(ev){
+        ev.preventDefault(); if(!running) return;
+        score+=gold?5:1; sc.textContent=score; pop(gold);
+        var r=s.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,gold?['#ffd84a','#fff3b0']:SC,gold?16:9,gold?80:55);
+        s.remove();
+      });
+      spawner=setTimeout(spawn,Math.max(260,600-prog*300));
+    }
+    function end(){
+      running=false; clearInterval(timer); clearTimeout(spawner);
+      tm.textContent=0;
+      [].slice.call(game.querySelectorAll('.spore')).forEach(function(s){ s.remove(); });
+      var rec=score>best;
+      if(rec){ best=score; bestEl.textContent=best; try{ localStorage.setItem('sift-spores',String(best)); }catch(e){} }
+      play.textContent=(rec?'Nouveau record : ':'Score : ')+score+' · Rejouer';
+      play.hidden=false;
+      if(rec && score>0){ levelUp(); toast('Nouveau record !',score+' spores attrapées'); }
+    }
+    play.addEventListener('click',function(){
+      if(running) return;
+      audio(); clearInterval(timer); clearTimeout(spawner);
+      score=0; left=20; endAt=Date.now()+20000; sc.textContent=0; tm.textContent=20; play.hidden=true; running=true;
+      timer=setInterval(function(){
+        left=Math.max(0,Math.ceil((endAt-Date.now())/1000)); tm.textContent=left;
+        if(left<=0) end();
+      },200);
+      spawn();
+    });
+  }
 })();
 </script>
 </body>
